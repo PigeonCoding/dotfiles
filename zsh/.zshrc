@@ -117,7 +117,7 @@ alias pp="WINEPREFIX=/home/pigeon/HDD/code/wine_prefix"
 # # END opam configuration
 
 alias mermaid="docker run --platform linux/amd64 --publish 8000:8080 ghcr.io/mermaid-js/mermaid-live-editor"
-source /usr/share/nvm/init-nvm.sh
+#source /usr/share/nvm/init-nvm.sh
 # alias oneapi=". /opt/intel/oneapi/setvars.sh"
 # alias bonsai27B="/home/pigeon/.local/bin/lllama-server -m /home/pigeon/HDD/lm_studio/lmstudio-community/Bonsai-27B-GGUF/Bonsai-27B-Q1_0.gguf --mmproj /home/pigeon/HDD/lm_studio/lmstudio-community/Bonsai-27B-GGUF/mmproj-Bonsai-27B-BF16.gguf -c 80000 -kvu -ngl 99 --no-mmproj-offload -fa on --load-mode mmap -ctk q4_0 -ctv q4_0"
 
@@ -142,3 +142,21 @@ opencode-key() {
 alias op="opencode-key"
 
 # . "$HOME/.local/bin/env"
+
+start_oracle() {
+  if docker ps -a --format '{{.Names}}' | grep -q '^oracle-xe$'; then
+    docker start oracle-xe
+  else
+    docker run -d \
+      --name oracle-xe \
+      -p 1521:1521 \
+      -p 5500:5500 \
+      -e ORACLE_PASSWORD=aniswassim \
+      --shm-size=1g \
+      gvenzl/oracle-xe:21-slim
+  fi
+}
+stop_oracle()  { docker stop oracle-xe; }
+logs_oracle()  { docker logs -f oracle-xe; }
+shell_oracle() { docker exec -it -u oracle oracle-xe bash; }
+alias sqlplus="docker exec -it -u oracle oracle-xe sqlplus / as sysdba"

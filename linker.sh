@@ -8,4 +8,4 @@ link() {
 link konsave    ~/.config
 link kitty      ~/.config
 link helix      ~/.config
-link .zshrc     ~
+link zsh/.zshrc ~
