@@ -159,4 +159,4 @@ start_oracle() {
 stop_oracle()  { docker stop oracle-xe; }
 logs_oracle()  { docker logs -f oracle-xe; }
 shell_oracle() { docker exec -it -u oracle oracle-xe bash; }
-alias sqlplus="docker exec -it -u oracle oracle-xe sqlplus / as sysdba"
+alias sqlplus="rlwrap --always-readline docker exec -it -u oracle oracle-xe sqlplus pigeon/pigeon@//localhost:1521/XEPDB1"

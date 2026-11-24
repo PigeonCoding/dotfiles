@@ -20,6 +20,11 @@ C-k = ":bc!"
 C-n = ":n"
 C-f = ":fmt"
 
+# Swap Space f / Space F file pickers
+[keys.normal.space]
+f = "file_picker_in_current_directory"
+F = "file_picker"
+
 [editor.cursor-shape]
 insert = "bar"
 normal = "block"
@@ -43,12 +48,13 @@ cursor-line = "hint"
 left = ["mode", "spinner", "file-name", "file-modification-indicator"]
 right = ["version-control", "diagnostics", "selections", "position", "file-encoding", "file-line-ending", "file-type"]
 separator = "│"
-mode.normal = "NORMAL"
-mode.insert = "INSERT"
-mode.select = "SELECT"
+mode.normal = "N"
+mode.insert = "I"
+mode.select = "S"
 
 
 [editor.indent-guides]
 render = true
 character = "▏" # Some characters that work well: "▏", "┆", "┊", "⸽"
 skip-levels = 1
+
