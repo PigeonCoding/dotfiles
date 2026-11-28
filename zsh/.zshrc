@@ -135,7 +135,8 @@ opencode-key() {
   fi
 
   # Launch opencode with OPENCODE_ZEN_API_KEY set for this process only
-  OPENCODE_ZEN_API_KEY="$target_key" opencode "$@"
+  OPENCODE_API_KEY="$target_key" opencode "$@"
+
 }
 
 # Short alias for convenience
