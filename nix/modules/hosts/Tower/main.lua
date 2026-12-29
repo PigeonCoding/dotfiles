@@ -1,6 +1,8 @@
 local nix = require("lua2nix")
 local lib = nix.arg("lib")
 
+Name = ""
+
 local cfg = nix.config()
 
 local f = Helper.crawl_directory("./modules/features")

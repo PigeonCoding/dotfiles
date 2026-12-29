@@ -7,7 +7,8 @@ cfg.programs.zsh.enable = true
 cfg.programs.zsh.interactiveShellInit = nix.interpolate(
   "source ",
   nix.path("/dotfiles/zsh"),
-  "/.zshrc"
+  "/.zshrc\n",
+  'PS1="' .. Name .. ' $PS1"\n'
 )
 
 cfg.environment.systemPackages = nix.pkgs_list(pkgs, {

@@ -1,6 +1,8 @@
 local nix = require("lua2nix")
 local lib = nix.arg("lib")
 
+Name = "VM"
+
 local cfg = nix.config()
 
 local f = Helper.crawl_directory("./modules/features")
@@ -26,6 +28,7 @@ local list = {
 }
 
 cfg.environment.sessionVariables.PATH = { "/lua2nix" }
+cfg.environment.sessionVariables.PS1 = ""
 
 local merged = nix.merge(cfg, table.unpack(list))
 
