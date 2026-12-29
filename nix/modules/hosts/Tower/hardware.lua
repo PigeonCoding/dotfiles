@@ -12,11 +12,6 @@ cfg.hardware.graphics.extraPackages = nix.list {
   pkgs["libva-utils"],
 }
 
-cfg.hardware.nvidia.open = false
-cfg.hardware.nvidia.modesetting.enable = true
-cfg.hardware.nvidia.nvidiaSettings = true
-cfg.hardware.nvidia.package = config.boot.kernelPackages.nvidiaPackages.latest
-
 cfg.hardware["steam-hardware"].enable = true
 cfg.hardware.bluetooth.enable = true
 cfg.hardware.i2c.enable = true

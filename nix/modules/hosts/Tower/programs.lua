@@ -1,10 +1,21 @@
 local nix = require("lua2nix")
 
 local config = nix.arg("config")
-local lib = nix.arg("lib")
 local pkgs = nix.arg("pkgs")
 
--- Resolve a dotted Nix attribute path below pkgs at generation time.
+local cfg = nix.config()
+
+cfg.programs.firefox.enable = true
+cfg.programs["nix-ld"].enable = true
+
+cfg.programs.steam.enable = true
+cfg.programs.steam.remotePlay.openFirewall = true
+cfg.programs.steam.dedicatedServer.openFirewall = true
+cfg.programs.steam.localNetworkGameTransfers.openFirewall = true
+
+cfg.programs.kdeconnect.enable = true
+cfg.programs.kdeconnect.openFirewall = true
+cfg.programs.gamemode.enable = true
 
 local pythonEnv = pkgs.python3.withPackages(nix.fn("ps", function(ps)
   return nix.with(ps, nix.list {
@@ -67,7 +78,7 @@ local packages = {
   "man-db",
   "nano",
   "nload",
-  "nmap",
+  -- "nmap",
   "onefetch",
   "pstoedit",
   "sccache",
@@ -78,15 +89,11 @@ local packages = {
   "vim",
   "wget",
   "zip",
-  "zsh",
 
   -- Hardware, disks, network and firmware tools
   "bluez",
   "bluez-tools",
   config.boot.kernelPackages.cpupower,
-  "cups",
-  "cups-pk-helper",
-  "dnsmasq",
   "dosfstools",
   "efibootmgr",
   "ethtool",
@@ -122,20 +129,17 @@ local packages = {
   "kdePackages.fcitx5-qt",
   "kdePackages.filelight",
   "kdePackages.gwenview",
-  "kdePackages.kalgebra",
+  -- "kdePackages.kalgebra",
   "kdePackages.kalk",
   "kdePackages.kate",
   "kdePackages.kcalc",
   "kdePackages.kdeconnect-kde",
-  "kdePackages.kdenlive",
+  -- "kdePackages.kdenlive",
   "kdePackages.kdialog",
-  "kdePackages.kget",
   "kdePackages.konsole",
   "kdePackages.krfb",
   "kdePackages.okular",
   "kdePackages.partitionmanager",
-  "kdePackages.skanlite",
-  "kdePackages.skanpage",
   "kdePackages.spectacle",
   "networkmanagerapplet",
   "qpwgraph",
@@ -196,23 +200,13 @@ local packages = {
   -- Virtualisation and containers
   "distrobox",
   "docker-compose",
-  "guestfs-tools",
+  -- "guestfs-tools",
   "libguestfs",
-  "podman",
-  "podman-desktop",
+  -- "podman",
+  -- "podman-desktop",
   "qemu",
   "swtpm",
   "virt-manager",
-
-  -- Printing and scanning
-  "foomatic-db",
-  "foomatic-db-engine",
-  "foomatic-db-ppds",
-  "ghostscript",
-  "gutenprint",
-  "sane-airscan",
-  "simple-scan",
-  "system-config-printer",
 
   -- Gaming
   "gamescope",
@@ -229,10 +223,6 @@ local packages = {
   "wineWow64Packages.stable",
   "winetricks",
 
-  -- Graphics, NVIDIA and compute
-  "cudaPackages.cuda_cudart",
-  "cudaPackages.cuda_nvcc",
-  "cudaPackages.cudatoolkit",
   "intel-compute-runtime",
   "intel-media-driver",
   "lact",
@@ -258,5 +248,7 @@ packages[#packages + 1] = pythonEnv
 
 local cfg = nix.config()
 cfg.environment.systemPackages = nix.pkgs_list(pkgs, packages)
+
+
 
 return cfg

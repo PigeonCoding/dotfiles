@@ -1,0 +1,33 @@
+local nix = require("lua2nix")
+local lib = nix.arg("lib")
+
+local cfg = nix.config()
+
+local f = Helper.crawl_directory("./modules/features")
+
+Helper.merge_into(f, Helper.crawl_directory("./modules/hosts/VM"))
+
+
+cfg.imports = nix.list {
+  "./hardware-configuration.VM.nix",
+}
+
+local list = {
+  f["helix"],
+  f["kitty"],
+  f["zsh"],
+  f["bootloader"],
+  f["desktop"],
+  f["settings"],
+  f["users"],
+  f["hardware"],
+  f["networking"],
+  f["programs"],
+}
+
+
+local merged = nix.merge(cfg, table.unpack(list))
+
+merged.environment.systemPackages = lib.unique(merged.environment.systemPackages)
+
+return merged

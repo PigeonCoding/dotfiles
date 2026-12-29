@@ -1,0 +1,35 @@
+local nix = require("lua2nix")
+local lib = nix.arg("lib")
+
+local cfg = nix.config()
+
+local f = Helper.crawl_directory("./modules/features")
+Helper.merge_into(f, Helper.crawl_directory("./modules/hosts/Tower"))
+
+
+cfg.imports = nix.list {
+  "./hardware-configuration.Tower.nix",
+}
+
+local list = {
+  f["bootloader"],
+  f["desktop"],
+  f["hardware"],
+  f["networking"],
+  f["programs"],
+  f["settings"],
+  f["users"],
+  f["zsh"],
+  f["konsave"],
+  f["nvidia"],
+  f["printing"],
+  f["helix"],
+  f["kitty"],
+}
+
+
+local merged = nix.merge(cfg, table.unpack(list))
+
+merged.environment.systemPackages = lib.unique(merged.environment.systemPackages)
+
+return merged

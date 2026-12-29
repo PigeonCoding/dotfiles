@@ -3,10 +3,14 @@ local pkgs = nix.arg("pkgs")
 
 local cfg = nix.config()
 
-cfg.boot.loader["systemd-boot"].enable = true
+cfg.boot.loader.grub.enable = true
+cfg.boot.loader.grub.device = "nodev"
+cfg.boot.loader.grub.efiSupport = true
 cfg.boot.loader.efi.canTouchEfiVariables = true
+cfg.boot.loader.grub.useOSProber = false;
+
 cfg.boot.kernelPackages = pkgs.linuxPackages_latest
-cfg.boot.consoleLogLevel = 3
+cfg.boot.consoleLogLevel = 6
 
 cfg.boot.kernel.sysctl["vm.page-cluster"] = 3
 cfg.boot.kernel.sysctl["vm.swappiness"] = 100
@@ -18,6 +22,5 @@ cfg.boot.kernelModules = nix.list {
   "coretemp",
   "nct6775",
 }
-
 
 return cfg

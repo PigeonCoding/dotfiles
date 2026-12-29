@@ -2,54 +2,59 @@
 -- Regenerate everything by compiling only this file:
 --   lua2nix configuration.lua
 
-local helper = require("helper")
+Helper = require("helper")
 
-local f = helper.crawl_directory(".")
-
-local nix = require("lua2nix")
--- local dotfiles = require("dotfiles")
-local lib = nix.arg("lib")
-
--- dotfiles.cloneDotfiles()
-
-local cfg = nix.config()
-
-local hardware = "none"
 local hostname = M.hostname()
 
+-- local cfg = require("modules.hosts.VM.main")
+
 if hostname == "archlinux" then
-  hardware = nix.path("./hardware-configuration.tower.nix")
+  return require("modules/hosts/Tower/main")
 elseif hostname == "NixOS" then
-  hardware = nix.path("./hardware-configuration.VM.nix")
+  return require("modules/hosts/VM/main")
 end
 
+-- return cfg
 
-cfg.imports = nix.list {
-  hardware,
-}
+-- local f = Helper.crawl_directory(".")
 
-local list = {
-  f["settings"],
-  f["boot"],
-  f["networking"],
-  f["desktop"],
-  f["programs"],
-  f["helix"],
-  f["kitty"],
-  f["konsave"],
-  f["zsh"],
-  f["hardware"],
-  f["printing"],
-  f["users"],
-  f["packages"],
-}
+-- local nix = require("lua2nix")
+-- local dotfiles = require("dotfiles")
+-- local lib = nix.arg("lib")
 
-if hostname == "archlinux" then
-  table.insert(list, "modules/features/zram.lua")
-end
+-- -- dotfiles.cloneDotfiles()
 
-local merged = nix.merge(cfg, table.unpack(list))
+-- local cfg = nix.config()
 
-merged.environment.systemPackages = lib.unique(merged.environment.systemPackages)
+-- local hardware = "none"
 
-return merged
+
+-- cfg.imports = nix.list {
+--   hardware,
+-- }
+
+-- local list = {
+--   f["settings"],
+--   f["boot"],
+--   f["networking"],
+--   f["desktop"],
+--   f["programs"],
+--   f["helix"],
+--   f["kitty"],
+--   f["konsave"],
+--   f["zsh"],
+--   f["hardware"],
+--   f["printing"],
+--   f["users"],
+--   f["packages"],
+-- }
+
+-- if hostname == "archlinux" then
+--   table.insert(list, "modules/features/zram.lua")
+-- end
+
+-- local merged = nix.merge(cfg, table.unpack(list))
+
+-- merged.environment.systemPackages = lib.unique(merged.environment.systemPackages)
+
+-- return merged

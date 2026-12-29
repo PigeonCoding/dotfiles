@@ -9,9 +9,7 @@ cfg.services.xserver.enable = true
 cfg.services.xserver.xkb.layout = "us"
 cfg.services.xserver.xkb.model = "pc105+inet"
 cfg.services.xserver.xkb.options = "terminate:ctrl_alt_bksp"
-cfg.services.xserver.videoDrivers = nix.list {
-  "nvidia",
-}
+
 
 cfg.services.libinput.enable = true
 cfg.services.flatpak.enable = true
