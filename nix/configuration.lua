@@ -5,11 +5,11 @@
 
 local nix = require("lua2nix")
 local dotfiles = require("dotfiles")
+local lib = nix.arg("lib")
 
 -- dotfiles.cloneDotfiles()
 
 local cfg = nix.config()
-
 
 local file = io.open("/etc/hostname", "r")
 local hardware
@@ -55,4 +55,8 @@ end
 
 -- return nix.merge(cfg)
 
-return nix.merge(cfg, table.unpack(list))
+local merged = nix.merge(cfg, table.unpack(list))
+
+merged.environment.systemPackages = lib.unique(merged.environment.systemPackages)
+
+return merged
