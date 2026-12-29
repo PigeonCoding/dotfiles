@@ -7,7 +7,6 @@ cfg.boot.loader["systemd-boot"].enable = true
 cfg.boot.loader.efi.canTouchEfiVariables = true
 cfg.boot.kernelPackages = pkgs.linuxPackages_latest
 cfg.boot.consoleLogLevel = 3
-cfg.boot.zswap.enable = true
 
 cfg.boot.kernel.sysctl["vm.page-cluster"] = 3
 cfg.boot.kernel.sysctl["vm.swappiness"] = 100
