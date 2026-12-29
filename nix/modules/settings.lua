@@ -25,4 +25,7 @@ cfg.i18n.inputMethod.fcitx5.waylandFrontend = true
 
 cfg.system.stateVersion = "26.11"
 
+cfg.environment.etc["environment.d/90-custom-path.conf"].text =
+  'PATH="${PATH}:/lua2nix"\nLUA_PATH="${LUA_PATH}:/lua2nix/lua/?.lua;/lua2nix/lua/?/init.lua;;"'
+
 return cfg

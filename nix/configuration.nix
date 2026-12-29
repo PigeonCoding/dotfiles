@@ -34,6 +34,11 @@
     };
   };
   environment = {
+    etc = {
+      "environment.d/00-custom-path.conf" = {
+        text = "PATH=\"\${PATH}:/lua2nix\"\nLUA_PATH=\"\${LUA_PATH}:/lua2nix/lua/?.lua;/lua2nix/lua/?/init.lua;;\"";
+      };
+    };
     systemPackages = lib.unique [
       pkgs.autoconf
       pkgs.automake
@@ -316,7 +321,7 @@
     };
   };
   imports = [
-    ./hardware-configuration.nix.archlinux
+    ./hardware-configuration.nix.tower
   ];
   networking = {
     firewall = {
