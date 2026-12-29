@@ -28,6 +28,8 @@ local list = {
   f["zram"],
 }
 
+cfg.environment.sessionVariables.PATH = { "/lua2nix" }
+
 local merged = nix.merge(cfg, table.unpack(list))
 
 merged.environment.systemPackages = lib.unique(merged.environment.systemPackages)

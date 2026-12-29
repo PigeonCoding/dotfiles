@@ -8,6 +8,9 @@ cfg.environment.systemPackages = nix.pkgs_list(pkgs, {
   "helix",
 })
 
+cfg.environment.sessionVariables.EDITOR = "hx"
+cfg.environment.sessionVariables.SUDO_EDITOR = "hx"
+
 cfg.systemd.tmpfiles.rules = {
   nix.interpolate(
     "L+ ",
