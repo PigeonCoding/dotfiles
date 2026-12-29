@@ -70,4 +70,20 @@ function M.merge_into(target, source)
   return target
 end
 
+function M.runCmd(cmd, mode)
+  local handle = io.popen(cmd, mode)
+
+  if not handle then
+    print("Failed to start command.")
+    return
+  end
+
+  local output = handle:read("*a")
+  handle:close()
+  output = output:gsub("^%s+", ""):gsub("%s+$", "")
+
+  return output
+end
+
+
 return M

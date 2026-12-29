@@ -9,7 +9,7 @@ Helper.merge_into(f, Helper.crawl_directory("./modules/hosts/VM"))
 
 
 cfg.imports = nix.list {
-  "./hardware-configuration.VM.nix",
+  nix.path("/dotfiles/nix/hardware-configuration.VM.nix"),
 }
 
 local list = {

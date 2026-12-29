@@ -3,7 +3,7 @@ local nix = require("lua2nix")
 local cfg = nix.config()
 
 cfg.services.xserver.enable = true
-cfg.services.desktopManager.xfce.enable = true
+cfg.services.xserver.desktopManager.xfce.enable = true;
 
 cfg.services.displayManager.sddm.enable = true
 cfg.services.displayManager.defaultSession = "xfce";
