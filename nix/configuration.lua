@@ -8,11 +8,29 @@ local dotfiles = require("dotfiles")
 
 -- dotfiles.cloneDotfiles()
 
-
 local cfg = nix.config()
+
+local file = io.open("/etc/hostname", "r")
+local hardware
+if file then
+  local hostname = file:read("*a"):gsub("^%s+", ""):gsub("%s+$", "")
+
+  if hostname == "archlinux" then
+    hardware = nix.path("./hardware-configuration.nix.tower")
+  elseif hostname == "NixOS" then
+    hardware = nix.path("./hardware-configuration.nix.VM")
+  end
+
+  file:close()
+  print(hostname)
+else
+  print("Could not open file")
+end
+
 cfg.imports = nix.list {
-  nix.path("./hardware-configuration.nix"),
+  hardware,
 }
+
 
 -- return nix.merge(cfg)
 

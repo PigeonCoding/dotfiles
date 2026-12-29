@@ -316,7 +316,7 @@
     };
   };
   imports = [
-    ./hardware-configuration.nix
+    ./hardware-configuration.nix.archlinux
   ];
   networking = {
     firewall = {

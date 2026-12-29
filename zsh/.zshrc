@@ -61,6 +61,9 @@ export PATH="$BUN_INSTALL/bin:$PATH"
 
 export PATH="/home/pigeon/.local/bin:$PATH"
 
+# lua2nix
+export PATH="/home/pigeon/HDD/code/probe/lua2nix:/home/pigeon/HDD/code/probe/lua2nix/lua:$PATH"
+
 # bun completions
 [ -s "/home/pigeon/.bun/_bun" ] && source "/home/pigeon/.bun/_bun"
 
