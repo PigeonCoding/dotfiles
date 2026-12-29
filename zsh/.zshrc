@@ -25,31 +25,18 @@ compinit -i -d "$ZEN_CACHE_DIR/zcompdump"
 # ----------------------------------------------------------------------------
 # Lib files (port of oh-my-zsh/lib, self-contained)
 # ----------------------------------------------------------------------------
-source "$ZEN_HOME/lib/compat.zsh"
-source "$ZEN_HOME/lib/clipboard.zsh"
-source "$ZEN_HOME/lib/compfix.zsh"
-source "$ZEN_HOME/lib/completion.zsh"
-source "$ZEN_HOME/lib/correction.zsh"
-source "$ZEN_HOME/lib/directories.zsh"
-source "$ZEN_HOME/lib/functions.zsh"
-source "$ZEN_HOME/lib/git.zsh"
-source "$ZEN_HOME/lib/grep.zsh"
-source "$ZEN_HOME/lib/history.zsh"
-source "$ZEN_HOME/lib/key-bindings.zsh"
-source "$ZEN_HOME/lib/misc.zsh"
-source "$ZEN_HOME/lib/prompt_info_functions.zsh"
-source "$ZEN_HOME/lib/spectrum.zsh"
-source "$ZEN_HOME/lib/termsupport.zsh"
-source "$ZEN_HOME/lib/theme-and-appearance.zsh"
+for _zen_lib in "$ZEN_HOME"/lib/*.zsh(N); do
+  source "$_zen_lib"
+done
+unset _zen_lib
 
 # ----------------------------------------------------------------------------
 # Plugins
 # ----------------------------------------------------------------------------
-source "$ZEN_HOME/plugins/git/git.plugin.zsh"
-source "$ZEN_HOME/plugins/colored-man-pages/colored-man-pages.plugin.zsh"
-source "$ZEN_HOME/plugins/fzf/fzf.plugin.zsh"
-source "$ZEN_HOME/plugins/zsh-autosuggestions/zsh-autosuggestions.plugin.zsh"
-source "$ZEN_HOME/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.plugin.zsh"
+for _zen_plugin in "$ZEN_HOME"/plugins/*/*.plugin.zsh(N); do
+  source "$_zen_plugin"
+done
+unset _zen_plugin
 
 # ----------------------------------------------------------------------------
 # Theme (robbyrussell)
