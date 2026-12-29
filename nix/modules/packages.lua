@@ -250,7 +250,8 @@ local packages = {
   "librepods",
   "xwayland",
   "pciutils",
-  "lua"
+  "lua",
+  "luafilesystem",
 }
 
 packages[#packages + 1] = pythonEnv
