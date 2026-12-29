@@ -6,9 +6,8 @@ local cfg = nix.config()
 local f = Helper.crawl_directory("./modules/features")
 Helper.merge_into(f, Helper.crawl_directory("./modules/hosts/Tower"))
 
-
 cfg.imports = nix.list {
-  "./hardware-configuration.Tower.nix",
+  nix.path("/dotfiles/nix/hardware-configuration.Tower.nix"),
 }
 
 local list = {
@@ -25,8 +24,9 @@ local list = {
   f["printing"],
   f["helix"],
   f["kitty"],
+  f["virtualization"],
+  f["zram"],
 }
-
 
 local merged = nix.merge(cfg, table.unpack(list))
 

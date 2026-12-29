@@ -8,6 +8,8 @@ cfg.boot.loader.grub.device = "nodev"
 cfg.boot.loader.grub.efiSupport = true
 cfg.boot.loader.efi.canTouchEfiVariables = true
 cfg.boot.loader.grub.useOSProber = false;
+cfg.boot.loader.grub.efiInstallAsRemovable = true;
+
 
 cfg.boot.kernelPackages = pkgs.linuxPackages_latest
 cfg.boot.consoleLogLevel = 6

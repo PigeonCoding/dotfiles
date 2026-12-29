@@ -17,5 +17,6 @@ cfg.hardware.nvidia.package = config.boot.kernelPackages.nvidiaPackages.latest
 cfg.services.xserver.videoDrivers = nix.list {
   "nvidia",
 }
+cfg.hardware["nvidia-container-toolkit"].enable = true;
 
 return cfg

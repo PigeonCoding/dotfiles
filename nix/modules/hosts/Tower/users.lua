@@ -3,6 +3,8 @@ local pkgs = nix.arg("pkgs")
 
 local cfg = nix.config()
 
+cfg.users.mutableUsers = true;
+
 cfg.users.users.pigeon = {
   isNormalUser = true;
   description = "pigeon";

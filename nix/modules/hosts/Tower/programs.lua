@@ -37,7 +37,6 @@ local pythonEnv = pkgs.python3.withPackages(nix.fn("ps", function(ps)
 end))
 
 local packages = {
-  -- Base development tools (Arch base-devel)
   "autoconf",
   "automake",
   "binutils",
@@ -51,7 +50,6 @@ local packages = {
   "patch",
   "pkg-config",
 
-  -- CLI and system tools
   "aria2",
   "arp-scan",
   "bc",
@@ -90,7 +88,6 @@ local packages = {
   "wget",
   "zip",
 
-  -- Hardware, disks, network and firmware tools
   "bluez",
   "bluez-tools",
   config.boot.kernelPackages.cpupower,
@@ -121,7 +118,6 @@ local packages = {
   "xvfb",
   "yt-dlp",
 
-  -- KDE applications and desktop extras
   "fcitx5",
   "qt6Packages.fcitx5-configtool",
   "kdePackages.ark",
@@ -145,13 +141,11 @@ local packages = {
   "qpwgraph",
   "wireplumber",
 
-  -- Fonts
   "nerd-fonts.fira-code",
   "noto-fonts-cjk-sans",
   "noto-fonts-cjk-serif",
   "scheherazade-new",
 
-  -- Audio, video and media
   "gst_all_1.gst-libav",
   "gst_all_1.gst-plugins-bad",
   "gst_all_1.gst-plugins-base",
@@ -180,7 +174,6 @@ local packages = {
   "thunderbird",
   "vesktop",
 
-  -- Development, editors and runtimes
   "lld",
   "mesa",
   "meson",
@@ -192,21 +185,12 @@ local packages = {
   "wayland-protocols",
   "zed-editor",
 
-  -- CAD, graphics, office and TeX
   "biber",
   "libreoffice",
   "texliveFull",
 
-  -- Virtualisation and containers
   "distrobox",
   "docker-compose",
-  -- "guestfs-tools",
-  "libguestfs",
-  -- "podman",
-  -- "podman-desktop",
-  "qemu",
-  "swtpm",
-  "virt-manager",
 
   -- Gaming
   "gamescope",
@@ -223,8 +207,8 @@ local packages = {
   "wineWow64Packages.stable",
   "winetricks",
 
-  "intel-compute-runtime",
-  "intel-media-driver",
+  -- "intel-compute-runtime",
+  -- "intel-media-driver",
   "lact",
   "libva-utils",
   "openblas",
