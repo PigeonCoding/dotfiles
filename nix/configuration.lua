@@ -10,31 +10,30 @@ local dotfiles = require("dotfiles")
 
 local cfg = nix.config()
 
+
 local file = io.open("/etc/hostname", "r")
 local hardware
+local hostname
 if file then
-  local hostname = file:read("*a"):gsub("^%s+", ""):gsub("%s+$", "")
-
-  if hostname == "archlinux" then
-    hardware = nix.path("./hardware-configuration.nix.tower")
-  elseif hostname == "NixOS" then
-    hardware = nix.path("./hardware-configuration.nix.VM")
-  end
-
+  hostname = file:read("*a"):gsub("^%s+", ""):gsub("%s+$", "")
   file:close()
   print(hostname)
 else
   print("Could not open file")
 end
 
+if hostname == "archlinux" then
+  hardware = nix.path("./hardware-configuration.nix.tower")
+elseif hostname == "NixOS" then
+  hardware = nix.path("./hardware-configuration.nix.VM")
+end
+
+
 cfg.imports = nix.list {
   hardware,
 }
 
-
--- return nix.merge(cfg)
-
-return nix.merge(cfg,
+local list = {
   "modules/settings.lua",
   "modules/boot.lua",
   "modules/networking.lua",
@@ -48,4 +47,12 @@ return nix.merge(cfg,
   "modules/printing.lua",
   "modules/users.lua",
   "modules/packages.lua"
-)
+}
+
+if hostname == "archlinux" then
+  table.insert(list, "modules/features/zram.lua")
+end
+
+-- return nix.merge(cfg)
+
+return nix.merge(cfg, table.unpack(list))

@@ -20,8 +20,5 @@ cfg.boot.kernelModules = nix.list {
   "nct6775",
 }
 
-cfg.services["zram-generator"].enable = true
-cfg.services["zram-generator"].settings["zram0"]["zram-size"] = 7875
-cfg.services["zram-generator"].settings["zram0"]["compression-algorithm"] = "zstd"
 
 return cfg
