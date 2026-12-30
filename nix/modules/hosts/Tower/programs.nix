@@ -1,4 +1,9 @@
-{ config, pkgs, ... }:
+{
+  config,
+  pkgs,
+  inputs,
+  ...
+}:
 
 let
   pythonEnv = pkgs.python3.withPackages (
@@ -240,5 +245,23 @@ in
     nixd
     nixfmt
     ripgrep
+    codex
+    furmark
+    android-studio
+    sunshine
+    libjpeg_turbo
+    libsoup_3
+    morphe-desktop
+    vkbasalt
+    man-pages
+    jdk8
+    jdk17
+    jdk21
+    (zulu21.override { enableJavaFX = true; })
+    rar
+    proton-vpn
+    inputs.ofme-launcher.packages.${pkgs.stdenv.hostPlatform.system}.default
+    inputs.onlinefix-launcher-installer.packages.${pkgs.stdenv.hostPlatform.system}.default
+    # pkgsCross.mingw-msvcrt-x86_64
   ]);
 }

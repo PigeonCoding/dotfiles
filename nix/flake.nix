@@ -7,10 +7,26 @@
       url = "github:youwen5/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    ofme-launcher = {
+      url = "path:./flakes/ofme";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    onlinefix-launcher-installer = {
+      url = "path:./flakes/ofli";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
   };
 
   outputs =
-    inputs@{ self, nixpkgs, ... }:
+    inputs@{
+      self,
+      nixpkgs,
+      ofme-launcher,
+      onlinefix-launcher-installer,
+      ...
+    }:
     let
       mkSystem =
         host:
@@ -26,6 +42,14 @@
       nixosConfigurations = {
         Tower = mkSystem "Tower";
         NixOS = mkSystem "VM";
+      };
+
+      packages = {
+        ofme = ofme-launcher.packages.x86_64-linux.default;
+      };
+
+      apps = {
+        entrypoint = ofme-launcher.apps.x86_64-linux.default;
       };
     };
 }

@@ -13,5 +13,6 @@
     qemu
     swtpm
     virt-manager
+    spice-gtk
   ];
 }
