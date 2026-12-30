@@ -225,6 +225,8 @@ local packages = {
   "xwayland",
   "pciutils",
   "lua",
+  "sable-desktop",
+  "kwi"
   -- "luafilesystem",
 }
 
