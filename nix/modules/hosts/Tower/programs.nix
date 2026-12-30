@@ -1,22 +1,24 @@
 { config, pkgs, ... }:
 
 let
-  pythonEnv = pkgs.python3.withPackages (ps: with ps; [
-    bottleneck
-    datasets
-    gguf
-    hidapi
-    huggingface-hub
-    lxml
-    mutagen
-    numexpr
-    pandas
-    pandas-datareader
-    pip
-    pyarrow
-    pyqt6
-    zstandard
-  ]);
+  pythonEnv = pkgs.python3.withPackages (
+    ps: with ps; [
+      bottleneck
+      datasets
+      gguf
+      hidapi
+      huggingface-hub
+      lxml
+      mutagen
+      numexpr
+      pandas
+      pandas-datareader
+      pip
+      pyarrow
+      pyqt6
+      zstandard
+    ]
+  );
 in
 
 {
@@ -39,7 +41,10 @@ in
     gamemode.enable = true;
   };
 
-  environment.systemPackages = [ pythonEnv ] ++ (with pkgs; [
+  environment.systemPackages = [
+    pythonEnv
+  ]
+  ++ (with pkgs; [
     autoconf
     automake
     binutils

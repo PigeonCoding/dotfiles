@@ -14,6 +14,9 @@ RememberOpenedTabs=false
 Version=202
 ViewPropsTimestamp=2024,7,21,18,37,14.029
 
+[IconsMode]
+PreviewSize=240
+
 [KFileDialog Settings]
 Places Icons Auto-resize=false
 Places Icons Static Size=22

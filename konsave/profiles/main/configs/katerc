@@ -189,7 +189,7 @@ SetEditor=false
 [MainWindow]
 1366x768 screen: Window-Maximized=true
 1920x1080 screen: Height=1025
-1920x1080 screen: Width=957
+1920x1080 screen: Width=960
 1920x1080 screen: Window-Maximized=true
 2 screens: Window-Maximized=true
 ToolBarsMovable=Disabled
@@ -212,7 +212,7 @@ sortRole=0
 viewShade=81,49,95
 
 [lspclient]
-AllowedServerCommandLines=/usr/bin/bash-language-server start,/usr/bin/clangd -log=error --background-index --limit-results=500 --completion-style=bundled,/usr/bin/marksman server,/usr/bin/pylsp --check-parent-process,/usr/bin/rust-analyzer,/usr/bin/typescript-language-server --stdio,/usr/bin/vscode-css-languageserver --stdio,/usr/bin/vscode-html-languageserver --stdio,/usr/bin/vscode-json-languageserver --stdio
+AllowedServerCommandLines=/usr/bin/bash-language-server start,/usr/bin/clangd -log=error --background-index --limit-results=500 --completion-style=bundled,/usr/bin/lua-language-server,/usr/bin/marksman server,/usr/bin/pylsp --check-parent-process,/usr/bin/rust-analyzer,/usr/bin/typescript-language-server --stdio,/usr/bin/vscode-css-languageserver --stdio,/usr/bin/vscode-html-languageserver --stdio,/usr/bin/vscode-json-languageserver --stdio
 AutoHover=true
 AutoImport=true
 BlockedServerCommandLines=/usr/lib/rustup/bin/rust-analyzer
@@ -221,6 +221,7 @@ CompletionParens=true
 Diagnostics=true
 FormatOnSave=false
 HighlightGoto=true
+HighlightSymbol=true
 IncrementalSync=false
 InlayHints=false
 Messages=true

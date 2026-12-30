@@ -10,6 +10,15 @@ wmclass=\sorg.keepassxc.KeePassXC
 wmclasscomplete=true
 wmclassmatch=1
 
+[277b621b-a767-42b7-b7a6-70fb62f3f817]
+Description=Application settings for org.kde.kwi
+adaptivesyncrule=2
+tearing=false
+tearingrule=2
+wmclass=kwi org.kde.kwi
+wmclasscomplete=true
+wmclassmatch=1
+
 [5096d7f5-4a75-49b2-8f11-bac060f80161]
 Description=Application settings for Alacritty
 clientmachine=localhost
@@ -18,15 +27,12 @@ sizerule=3
 wmclass=Alacritty
 wmclassmatch=1
 
-[54a9cb93-5746-4d42-a403-77e16d916a49]
-sizerule=2
-
 [5f9a26b3-942d-412d-891b-ecbdd6682509]
 Description=Window settings for steam_app_8500
 clientmachine=localhost
+decorationpolicy=none
+decorationpolicyrule=2
 fullscreenrule=2
-noborder=true
-noborderrule=2
 tearing=false
 tearingrule=2
 title=EVE - PigeonEveing
@@ -49,8 +55,8 @@ wmclassmatch=1
 [7fd7a47f-acaa-46ab-8f7b-97c18893b725]
 Description=Application settings for tf_linux64
 clientmachine=localhost
-noborder=true
-noborderrule=3
+decorationpolicy=none
+decorationpolicyrule=3
 wmclass=tf_linux64
 wmclassmatch=1
 
@@ -67,14 +73,13 @@ wmclassmatch=1
 [96db1e12-02d5-4a6e-9025-a7d36ea56672]
 Description=Application settings for steam_app_235460
 clientmachine=localhost
-noborder=true
-noborderrule=2
+decorationpolicy=none
+decorationpolicyrule=2
 wmclass=steam_app_235460
 wmclassmatch=1
 
 [General]
-count=13
-rules=5f9a26b3-942d-412d-891b-ecbdd6682509,b6ab4327-79a0-4147-ac8e-def4a61dacdd,96db1e12-02d5-4a6e-9025-a7d36ea56672,a7f6c92e-d2ae-4c55-a14f-9df024ed7658,ba12e85e-589f-4026-9288-a5b508003766,5096d7f5-4a75-49b2-8f11-bac060f80161,c252cfad-0b1c-4789-aa8a-123f66226b3b,90fca6c7-12cd-4b2a-b41a-070af99d2e24,d902f292-16dc-496b-bf6f-4fb547b51b64,eac891bb-da0a-4a5a-a701-8a422669850f,16812474-4d71-45d1-818d-fb48bb036870,7f3275cc-794c-4fd1-8a36-c15661f2e88d,7fd7a47f-acaa-46ab-8f7b-97c18893b725
+Order=277b621b-a767-42b7-b7a6-70fb62f3f817,d49b758d-7329-482f-be34-c22611f1a093,5f9a26b3-942d-412d-891b-ecbdd6682509,b6ab4327-79a0-4147-ac8e-def4a61dacdd,96db1e12-02d5-4a6e-9025-a7d36ea56672,a7f6c92e-d2ae-4c55-a14f-9df024ed7658,ba12e85e-589f-4026-9288-a5b508003766,5096d7f5-4a75-49b2-8f11-bac060f80161,c252cfad-0b1c-4789-aa8a-123f66226b3b,90fca6c7-12cd-4b2a-b41a-070af99d2e24,d902f292-16dc-496b-bf6f-4fb547b51b64,eac891bb-da0a-4a5a-a701-8a422669850f,16812474-4d71-45d1-818d-fb48bb036870,7f3275cc-794c-4fd1-8a36-c15661f2e88d,7fd7a47f-acaa-46ab-8f7b-97c18893b725
 
 [a7f6c92e-d2ae-4c55-a14f-9df024ed7658]
 Description=Application settings for sekiro.exe
@@ -111,6 +116,15 @@ size=1343,786
 sizerule=3
 wmclass=alacritty Alacritty
 wmclasscomplete=true
+wmclassmatch=1
+
+[d49b758d-7329-482f-be34-c22611f1a093]
+Description=Application settings for mpv
+maximizehoriz=true
+maximizehorizrule=3
+maximizevert=true
+maximizevertrule=3
+wmclass=mpv
 wmclassmatch=1
 
 [d902f292-16dc-496b-bf6f-4fb547b51b64]

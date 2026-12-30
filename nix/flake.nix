@@ -9,16 +9,20 @@
     };
   };
 
-  outputs = inputs@{ self, nixpkgs, ... }:
+  outputs =
+    inputs@{ self, nixpkgs, ... }:
     let
-      mkSystem = host: nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
-        specialArgs = { inherit inputs; };
-        modules = [
-          ./modules/hosts/${host}/main.nix
-        ];
-      };
-    in {
+      mkSystem =
+        host:
+        nixpkgs.lib.nixosSystem {
+          system = "x86_64-linux";
+          specialArgs = { inherit inputs; };
+          modules = [
+            ./modules/hosts/${host}/main.nix
+          ];
+        };
+    in
+    {
       nixosConfigurations = {
         Tower = mkSystem "Tower";
         NixOS = mkSystem "VM";

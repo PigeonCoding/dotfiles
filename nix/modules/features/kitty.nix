@@ -6,7 +6,7 @@
     fira-code
   ];
 
-  # systemd.tmpfiles.rules = [
+  # systemd.tmpfiles.rules = [I
   #   "L+ ${config.users.users.pigeon.home}/.config/kitty - - - - /dotfiles/kitty"
   # ];
 }

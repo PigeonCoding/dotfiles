@@ -12,6 +12,46 @@ PointerAcceleration=0.200
 PointerAccelerationProfile=1
 ScrollFactor=1.5
 
+[Libinput][3054][1][OrbiScreen-228e17d0 Mouse]
+OutputUuid=89aea412-e242-480c-83e1-7d248c912906
+
+[Libinput][3054][1][OrbiScreen-228e17d0-2 Mouse]
+OutputUuid=631535be-f037-4cdf-8a7f-79cff2c6efd9
+
+[Libinput][3054][1][OrbiScreen-76a1a0f6 Mouse]
+OutputUuid=89aea412-e242-480c-83e1-7d248c912906
+
+[Libinput][3054][1][OrbiScreen-default Mouse]
+OutputUuid=8030bed4-71b6-447f-8fe1-c58bea639883
+
+[Libinput][3054][2][OrbiScreen-228e17d0 Touch]
+OutputUuid=89aea412-e242-480c-83e1-7d248c912906
+
+[Libinput][3054][2][OrbiScreen-228e17d0-2 Touch]
+OutputUuid=631535be-f037-4cdf-8a7f-79cff2c6efd9
+
+[Libinput][3054][2][OrbiScreen-76a1a0f6 Touch]
+OutputUuid=89aea412-e242-480c-83e1-7d248c912906
+
+[Libinput][3054][2][OrbiScreen-default Touch]
+OutputUuid=8030bed4-71b6-447f-8fe1-c58bea639883
+
+[Libinput][3054][3][OrbiScreen-228e17d0 Pen]
+OutputUuid=89aea412-e242-480c-83e1-7d248c912906
+
+[Libinput][3054][3][OrbiScreen-228e17d0-2 Pen]
+OutputUuid=631535be-f037-4cdf-8a7f-79cff2c6efd9
+
+[Libinput][3054][3][OrbiScreen-76a1a0f6 Pen]
+OutputUuid=89aea412-e242-480c-83e1-7d248c912906
+
+[Libinput][3054][3][OrbiScreen-default Pen]
+OutputUuid=8030bed4-71b6-447f-8fe1-c58bea639883
+
+[Libinput][4617][3][libvirtualhid Mouse]
+PointerAcceleration=-0.500
+PointerAccelerationProfile=2
+
 [Libinput][48879][57005][Mouse passthrough]
 PointerAccelerationProfile=1
 
