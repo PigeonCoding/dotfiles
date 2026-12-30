@@ -199,7 +199,7 @@ local packages = {
   "mangohud",
   "mangojuice",
   "moonlight-qt",
-  "parsec-bin",
+  -- "parsec-bin",
   "protontricks",
   "steam",
   "sunshine",
@@ -225,7 +225,7 @@ local packages = {
   "xwayland",
   "pciutils",
   "lua",
-  "luafilesystem",
+  -- "luafilesystem",
 }
 
 packages[#packages + 1] = pythonEnv

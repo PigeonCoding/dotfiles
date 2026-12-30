@@ -7,8 +7,10 @@ cfg.boot.loader.grub.enable = true
 cfg.boot.loader.grub.device = "nodev"
 cfg.boot.loader.grub.efiSupport = true
 cfg.boot.loader.efi.canTouchEfiVariables = true
-cfg.boot.loader.grub.useOSProber = false;
-cfg.boot.loader.grub.efiInstallAsRemovable = true;
+cfg.boot.loader.grub.useOSProber = true
+-- Do not enable efiInstallAsRemovable: it only writes EFI/BOOT/BOOTX64.EFI
+-- and never adds GRUB to the EFI BootOrder, so firmware keeps booting
+-- the old systemd-boot entry.
 
 
 cfg.boot.kernelPackages = pkgs.linuxPackages_latest

@@ -11,13 +11,13 @@ cfg.environment.systemPackages = nix.pkgs_list(pkgs, {
 cfg.environment.sessionVariables.EDITOR = "hx"
 cfg.environment.sessionVariables.SUDO_EDITOR = "hx"
 
-cfg.systemd.tmpfiles.rules = {
-  nix.interpolate(
-    "L+ ",
-    config.users.users.pigeon.home,
-    "/.config/helix - - - - ",
-    nix.path("/dotfiles/helix")
-  ),
-}
+--cfg.systemd.tmpfiles.rules = {
+--  nix.interpolate(
+ --   "L+ ",
+  --  config.users.users.pigeon.home,
+  --  "/.config/helix - - - - ",
+  --  nix.path("/dotfiles/helix")
+ -- ),
+-- }
 
 return cfg

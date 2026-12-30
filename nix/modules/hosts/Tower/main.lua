@@ -12,6 +12,8 @@ cfg.imports = nix.list {
   nix.path("/dotfiles/nix/hardware-configuration.Tower.nix"),
 }
 
+cfg.networking.hostName = "Tower";
+
 local list = {
   f["bootloader"],
   f["desktop"],

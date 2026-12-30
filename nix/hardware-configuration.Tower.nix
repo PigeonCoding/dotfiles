@@ -15,7 +15,8 @@
   boot.extraModulePackages = [ ];
 
   fileSystems."/" = {
-    device = "/dev/disk/by-uuid/2d2aaa38-c989-436a-beb9-897fbcafb6cb";
+    # device = "/dev/disk/by-uuid/2d2aaa38-c989-436a-beb9-897fbcafb6cb";
+    device = "/dev/disk/by-uuid/592d02eb-6198-4458-8215-79828ce25248";
     fsType = "ext4";
     options = [
       "rw"
@@ -24,18 +25,12 @@
   };
 
   fileSystems."/boot" = {
-    device = "/dev/disk/by-uuid/E3A8-EC6E";
+    #device = "/dev/disk/by-uuid/E3A8-EC6E";
+    device = "/dev/disk/by-uuid/53FD-48B2";
     fsType = "vfat";
     options = [
-      "rw"
-      "relatime"
-      "fmask=0022"
-      "dmask=0022"
-      "codepage=437"
-      "iocharset=ascii"
-      "shortname=mixed"
-      "utf8"
-      "errors=remount-ro"
+      "fmask=0077"
+      "dmask=0077"
     ];
   };
 
@@ -59,20 +54,21 @@
     noCheck = true;
   };
 
-  fileSystems."/home/pigeon/SSD" = {
-    device = "/dev/disk/by-uuid/58ff166e-07c8-4b86-bf9f-ad9d873c8ca3";
-    fsType = "ext4";
-    options = [
-      "nofail"
-      "rw"
-      "relatime"
-    ];
-    noCheck = true;
-  };
+  #fileSystems."/home/pigeon/SSD" = {
+  #  device = "/dev/disk/by-uuid/58ff166e-07c8-4b86-bf9f-ad9d873c8ca3";
+  #  fsType = "ext4";
+  #  options = [
+  #    "nofail"
+  ##    "rw"
+   ##   "relatime"
+   # ];
+   # noCheck = true;
+  #};
 
   swapDevices = [
     {
-      device = "/home/pigeon/SSD/swapfile";
+      #device = "/home/pigeon/SSD/swapfile";
+      device = "/dev/disk/by-uuid/4e3d017a-2c02-404f-b1a2-284935781ecf";
       options = [
         "defaults"
         "nofail"

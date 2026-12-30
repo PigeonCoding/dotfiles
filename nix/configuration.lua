@@ -9,7 +9,7 @@ Helper = require("helper")
 
 local hostname = M.hostname()
 
-if hostname == "archlinux" then
+if hostname == "Tower" then
   return require("modules/hosts/Tower/main")
 elseif hostname == "NixOS" then
   return require("modules/hosts/VM/main")
