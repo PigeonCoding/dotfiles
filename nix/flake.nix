@@ -9,19 +9,20 @@
     };
   };
 
-  outputs = { self, nixpkgs, zen-browser, ... }:
+  outputs = inputs@{ self, nixpkgs, ... }:
     let
-      mkSystem = nixpkgs.lib.nixosSystem {
+      mkSystem = host: nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
-        specialArgs = {
-          inputs = { inherit nixpkgs zen-browser; };
-        };
-        modules = [ ./configuration.nix ];
+        specialArgs = { inherit inputs; };
+        modules = [
+          ./configuration.nix
+          ./modules/hosts/${host}/main.nix
+        ];
       };
     in {
       nixosConfigurations = {
-        Tower = mkSystem;
-        NixOS = mkSystem;
+        Tower = mkSystem "Tower";
+        NixOS = mkSystem "VM";
       };
     };
 }
