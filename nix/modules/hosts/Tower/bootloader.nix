@@ -17,6 +17,19 @@
   boot.kernelPackages = pkgs.linuxPackages_latest;
   boot.consoleLogLevel = 6;
 
+  boot.kernelParams = [
+    "intel_iommu=on"
+    "iommu=pt"
+    "vfio-pci.ids=8086:4692"
+    "vfio-pci.disable_vga=1"
+  ];
+
+  boot.initrd.kernelModules = [
+    "vfio_pci"
+    "vfio"
+    "vfio_iommu_type1"
+  ];
+
   boot.kernel.sysctl = {
     "vm.page-cluster" = 3;
     "vm.swappiness" = 100;
@@ -29,4 +42,7 @@
     "coretemp"
     "nct6775"
   ];
+
+  boot.blacklistedKernelModules = [ "i915" ];
+
 }
