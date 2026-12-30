@@ -5,11 +5,11 @@ Name = ""
 
 local cfg = nix.config()
 
-local f = Helper.crawl_directory("./modules/features")
-Helper.merge_into(f, Helper.crawl_directory("./modules/hosts/Tower"))
+local f = Helper.crawl_directory("/dotfiles/nix/modules/features")
+Helper.merge_into(f, Helper.crawl_directory("/dotfiles/nix/modules/hosts/Tower"))
 
 cfg.imports = nix.list {
-  nix.path("/dotfiles/nix/hardware-configuration.Tower.nix"),
+  nix.path("./hardware-configuration.Tower.nix"),
 }
 
 cfg.networking.hostName = "Tower";
@@ -28,6 +28,7 @@ local list = {
   f["printing"],
   f["helix"],
   f["kitty"],
+  f["zen-browser"],
   f["virtualization"],
   f["zram"],
 }

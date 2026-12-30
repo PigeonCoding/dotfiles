@@ -14,7 +14,7 @@ cfg.systemd.tmpfiles.rules = {
     "L+ ",
     config.users.users.pigeon.home,
     "/.config/kitty - - - - ",
-    nix.path("/dotfiles/kitty")
+    "/dotfiles/kitty"
   ),
 }
 

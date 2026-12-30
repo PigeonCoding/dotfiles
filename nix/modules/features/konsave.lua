@@ -11,7 +11,7 @@ cfg.systemd.tmpfiles.rules = {
     "L+ ",
     config.users.users.pigeon.home,
     "/.config/konsave - - - - ",
-    nix.path("/dotfiles/konsave")
+    "/dotfiles/konsave"
   ),
 }
 

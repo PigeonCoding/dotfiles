@@ -5,13 +5,13 @@ Name = "VM"
 
 local cfg = nix.config()
 
-local f = Helper.crawl_directory("./modules/features")
+local f = Helper.crawl_directory("/dotfiles/nix/modules/features")
 
-Helper.merge_into(f, Helper.crawl_directory("./modules/hosts/VM"))
+Helper.merge_into(f, Helper.crawl_directory("/dotfiles/nix/modules/hosts/VM"))
 
 
 cfg.imports = nix.list {
-  nix.path("/dotfiles/nix/hardware-configuration.VM.nix"),
+  nix.path("./hardware-configuration.VM.nix"),
 }
 
 local list = {

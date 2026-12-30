@@ -151,3 +151,4 @@ stop_oracle()  { docker stop oracle-xe; }
 logs_oracle()  { docker logs -f oracle-xe; }
 shell_oracle() { docker exec -it -u oracle oracle-xe bash; }
 alias sqlplus="rlwrap --always-readline docker exec -it -u oracle oracle-xe sqlplus pigeon/pigeon@//localhost:1521/XEPDB1"
+alias nrb='lua2nixc /dotfiles/nix/configuration.lua && sudo nixos-rebuild switch --flake path:/dotfiles/nix'
