@@ -180,7 +180,7 @@ in
     firefox
     localsend
     qbittorrent
-    rquickshare
+    # rquickshare
     scrcpy
     syncthing
     telegram-desktop
