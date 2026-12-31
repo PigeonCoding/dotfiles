@@ -260,10 +260,11 @@ in
     (zulu21.override { enableJavaFX = true; })
     rar
     proton-vpn
-    inputs.ofme-launcher.packages.${pkgs.stdenv.hostPlatform.system}.default
-    inputs.onlinefix-launcher-installer.packages.${pkgs.stdenv.hostPlatform.system}.default
+    inputs.mister-download-manager.packages.${pkgs.stdenv.hostPlatform.system}.default
     fuse
     appimage-run
+    inputs.ofme-launcher.packages.${pkgs.stdenv.hostPlatform.system}.default
+    inputs.onlinefix-launcher-installer.packages.${pkgs.stdenv.hostPlatform.system}.default
     # pkgsCross.mingw-msvcrt-x86_64
   ]);
 }
