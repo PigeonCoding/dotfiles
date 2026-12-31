@@ -12,13 +12,8 @@ flatpak install flathub \
 ```
 
 need to flake
-  godot-manager
-  helium-browser-bin
   lampp
   zoom
-  godot-manager-bin
-  kuickshare
   orbiscreen
-  helium-browser-bin (local)
 
 
