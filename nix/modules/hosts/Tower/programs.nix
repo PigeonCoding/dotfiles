@@ -265,6 +265,7 @@ in
     appimage-run
     inputs.ofme-launcher.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.onlinefix-launcher-installer.packages.${pkgs.stdenv.hostPlatform.system}.default
+    inputs.helium-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
     # pkgsCross.mingw-msvcrt-x86_64
   ]);
 }
