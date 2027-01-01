@@ -1,2 +1,0 @@
-warning: Git tree '/dotfiles' is dirty
-error: flake 'git+file:///dotfiles?dir=nix' does not provide attribute 'packages.x86_64-linux.misterdownloadmanager', 'legacyPackages.x86_64-linux.misterdownloadmanager' or 'misterdownloadmanager'
