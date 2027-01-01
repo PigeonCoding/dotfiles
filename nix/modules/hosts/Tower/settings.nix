@@ -31,5 +31,11 @@
     };
   };
 
+  programs.nh.clean = {
+    enable = true;
+    dates = "daily";
+    extraArgs = "--keep 4 --keep-one"; # keep 4 generations
+  };
+
   system.stateVersion = "26.11";
 }
