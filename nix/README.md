@@ -12,8 +12,6 @@ flatpak install flathub \
 ```
 
 need to flake
-  lampp
-  zoom
   orbiscreen
 
 

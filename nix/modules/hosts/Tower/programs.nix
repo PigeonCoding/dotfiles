@@ -240,7 +240,6 @@ in
     lua
     sable-desktop
     kwi
-    # luafilesystem
 
     nixd
     nixfmt
@@ -267,5 +266,6 @@ in
     inputs.onlinefix-launcher-installer.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.helium-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
     # pkgsCross.mingw-msvcrt-x86_64
+    zoom-us
   ]);
 }

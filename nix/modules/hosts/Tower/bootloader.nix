@@ -22,6 +22,7 @@
     "iommu=pt"
     "vfio-pci.ids=8086:4692"
     "vfio-pci.disable_vga=1"
+    "snd_hda_core.gpu_bind=0"
   ];
 
   boot.initrd.kernelModules = [
