@@ -15,4 +15,5 @@
   ];
   #  (server icon)
   environment.sessionVariables.PS1 = "";
+  networking.hostName = "Perch";
 }

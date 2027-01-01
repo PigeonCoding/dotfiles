@@ -1,5 +1,15 @@
 { pkgs, ... }:
 
+let
+  zshConfig = builtins.path {
+    path = ../../../../zsh;
+    name = "my-zsh-config";
+  };
+  helixConfig = builtins.path {
+    path = ../../../../helix;
+    name = "my-helix-config";
+  };
+in
 {
   programs.nix-ld.enable = true;
 
@@ -59,5 +69,16 @@
     # xwayland
     # pciutils
     # lua
+    nixd
+    nixfmt
+  ];
+
+  # Disable the default NixOS `prompt suse` setup: it runs after
+  # interactiveShellInit and overwrites the PROMPT set by our theme.
+  programs.zsh.promptInit = "";
+
+  systemd.tmpfiles.rules = [
+    "L+ /home/pigeon/.zshrc - pigeon users - ${zshConfig}/.zshrc"
+    "L+ /home/pigeon/.config/helix - pigeon users - ${helixConfig}"
   ];
 }

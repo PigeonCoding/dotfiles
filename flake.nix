@@ -8,16 +8,16 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     mister-download-manager = {
-      url = "path:./flakes/mister-download-manager";
+      url = "path:./nix/flakes/mister-download-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     ofme-launcher = {
-      url = "path:./flakes/ofme";
+      url = "path:./nix/flakes/ofme";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     onlinefix-launcher-installer = {
-      url = "path:./flakes/ofli";
+      url = "path:./nix/flakes/ofli";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -41,7 +41,7 @@
           system = "x86_64-linux";
           specialArgs = { inherit inputs; };
           modules = [
-            ./modules/hosts/${host}/main.nix
+            ./nix/modules/hosts/${host}/main.nix
           ];
         };
     in
