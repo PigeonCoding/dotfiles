@@ -151,6 +151,17 @@ stop_oracle()  { docker stop oracle-xe; }
 logs_oracle()  { docker logs -f oracle-xe; }
 shell_oracle() { docker exec -it -u oracle oracle-xe bash; }
 alias sqlplus="rlwrap --always-readline docker exec -it -u oracle oracle-xe sqlplus pigeon/pigeon@//localhost:1521/XEPDB1"
-alias nrb='/dotfiles/nix/flakes/mister-download-manager/latest.sh && nix flake update --flake path:/dotfiles && sudo nixos-rebuild switch --flake path:/dotfiles && dbus-send --session --type=signal /KIconLoader org.kde.KIconLoader.iconChanged int32:0 && kbuildsycoca6 --noincremental && systemctl --user restart plasma-plasmashell'
+nrb() {
+  /dotfiles/nix/flakes/mister-download-manager/latest.sh &&
+    nix flake update --flake path:/dotfiles &&
+    sudo nixos-rebuild switch --flake path:/dotfiles || return
+
+  # KDE/Plasma refresh (skipped on hosts without Plasma, e.g. servers)
+  if (( $+commands[kbuildsycoca6] )); then
+    dbus-send --session --type=signal /KIconLoader org.kde.KIconLoader.iconChanged int32:0 &&
+      kbuildsycoca6 --noincremental &&
+      systemctl --user restart plasma-plasmashell
+  fi
+}
 alias nd="nix develop -c zsh"
 alias laz="lazygit"
