@@ -267,5 +267,7 @@ in
     inputs.helium-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
     # pkgsCross.mingw-msvcrt-x86_64
     zoom-us
+    unsloth-desktop
+    lmstudio
   ]);
 }

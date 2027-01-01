@@ -67,7 +67,7 @@ export PATH="/home/pigeon/HDD/code/probe/lua2nix:/home/pigeon/HDD/code/probe/lua
 # bun completions
 [ -s "/home/pigeon/.bun/_bun" ] && source "/home/pigeon/.bun/_bun"
 
-export PKG_CONFIG_PATH=/home/pigeon/HDD/code/C/pkg-config
+# export PKG_CONFIG_PATH=/home/pigeon/HDD/code/C/pkg-config
 
 alias cls="clear"
 alias upd="yay -Syu --noconfirm && flatpak update -y"
@@ -87,7 +87,7 @@ alias l="eza -la --group-directories-first"
 alias ll="eza -l --group-directories-first"
 
 alias cpr="rsync -Pr"
-eval $(ssh-agent) > /dev/null && ssh-add ~/.ssh/github 2> /dev/null
+eval $(ssh-agent) > /dev/null && ssh-add ~/.ssh/default 2> /dev/null
 
 alias mirrors2="curl -s 'https://archlinux.org/mirrorlist/?protocol=http&protocol=https&use_mirror_status=on' | sed -e 's/^#Server/Server/' -e '/^#/d' | rankmirrors -n 10 -"
 
@@ -152,3 +152,4 @@ logs_oracle()  { docker logs -f oracle-xe; }
 shell_oracle() { docker exec -it -u oracle oracle-xe bash; }
 alias sqlplus="rlwrap --always-readline docker exec -it -u oracle oracle-xe sqlplus pigeon/pigeon@//localhost:1521/XEPDB1"
 alias nrb='/dotfiles/nix/flakes/mister-download-manager/latest.sh && nix flake update --flake path:/dotfiles/nix && sudo nixos-rebuild switch --flake path:/dotfiles/nix && dbus-send --session --type=signal /KIconLoader org.kde.KIconLoader.iconChanged int32:0 && kbuildsycoca6 --noincremental && systemctl --user restart plasma-plasmashell'
+alias nd="nix develop -c zsh"
