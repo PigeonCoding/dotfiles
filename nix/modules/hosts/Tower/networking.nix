@@ -35,4 +35,6 @@
       };
     };
   };
+
+  services.vnstat.enable = true;
 }
