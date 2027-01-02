@@ -1,7 +1,7 @@
 {
   config,
   pkgs,
-  inputs,
+  # inputs,
   ...
 }:
 
@@ -51,11 +51,7 @@ in
     pythonEnv
   ]
   ++ (with pkgs; [
-    autoconf
-    automake
     binutils
-    bison
-    flex
     gcc
     gettext
     gnumake
@@ -72,28 +68,28 @@ in
     cloc
     cmatrix
     cowsay
-    ctags
     dysk
     eza
     fastfetch
+    fetch
     fatsort
-    foremost
     fzf
     git
     github-cli
-    go
     htop
     inetutils
+    usbutils
     iotop-c
     jq
     lazygit
     man-db
+    man-pages
+    man-pages-posix
     nano
     nload
     # nmap
     onefetch
     pstoedit
-    sccache
     smartmontools
     sysstat
     tree
@@ -121,7 +117,6 @@ in
     samba
     sof-firmware
     speedtest-go
-    testdisk
     usb-modeswitch
     wirelesstools
     wl-clipboard
@@ -139,12 +134,11 @@ in
     kdePackages.fcitx5-qt
     kdePackages.filelight
     kdePackages.gwenview
-    # kdePackages.kalgebra
     kdePackages.kalk
     kdePackages.kate
     kdePackages.kcalc
     kdePackages.kdeconnect-kde
-    # kdePackages.kdenlive
+    kdePackages.kdenlive
     kdePackages.kdialog
     kdePackages.konsole
     kdePackages.krfb
@@ -154,8 +148,10 @@ in
     networkmanagerapplet
     qpwgraph
     wireplumber
+    krita
 
     nerd-fonts.fira-code
+    nerd-fonts.fira-mono
     noto-fonts-cjk-sans
     noto-fonts-cjk-serif
     scheherazade-new
@@ -176,12 +172,10 @@ in
     vips
     vlc
 
-    # Browsers, communication and downloads
     discord
     firefox
     localsend
     qbittorrent
-    # rquickshare
     scrcpy
     syncthing
     telegram-desktop
@@ -191,10 +185,7 @@ in
     lld
     mesa
     meson
-    odin
-    ols
     opencode
-    php
     vscodium
     wayland-protocols
     zed-editor
@@ -203,17 +194,12 @@ in
     libreoffice
     texliveFull
 
-    distrobox
-    docker-compose
-
-    # Gaming
     gamescope
     gamemode
     heroic
     mangohud
     mangojuice
     moonlight-qt
-    # parsec-bin
     protontricks
     steam
     sunshine
@@ -221,8 +207,6 @@ in
     wineWow64Packages.stable
     winetricks
 
-    # intel-compute-runtime
-    # intel-media-driver
     lact
     libva-utils
     openblas
@@ -249,18 +233,12 @@ in
     furmark
     android-studio
     sunshine
-    libjpeg_turbo
-    libsoup_3
     morphe-desktop
     vkbasalt
     man-pages
-    # jdk8
-    # jdk17
-    # jdk21
-    # (zulu21.override { enableJavaFX = true; })
     rar
     proton-vpn
-    inputs.mister-download-manager.packages.${pkgs.stdenv.hostPlatform.system}.default
+    mister-download-manager
     fuse
     appimage-run
     helium-browser
@@ -271,5 +249,6 @@ in
     lmstudio
     rlwrap
     freesmlauncher
+    unzip
   ]);
 }
