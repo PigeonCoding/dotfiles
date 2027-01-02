@@ -82,7 +82,6 @@
     {
       nixosConfigurations = {
         Tower = mkSystem "Tower";
-        NixOS = mkSystem "VM";
         Perch = mkSystem "Perch";
       };
     };
