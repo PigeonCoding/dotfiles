@@ -19,6 +19,7 @@
     ../../features/helix.nix
     ../../features/kitty.nix
     ../../features/zsh.nix
+    ../../features/niri.nix
   ];
 
   networking.hostName = "Tower";
