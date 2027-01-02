@@ -104,6 +104,8 @@ nrb() {
       kbuildsycoca6 --noincremental &&
       systemctl --user restart plasma-plasmashell
   fi
+
+  flatpak update
 }
 
 alias nd="nix develop -c zsh"
