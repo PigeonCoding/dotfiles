@@ -269,5 +269,6 @@ in
     zoom-us
     unsloth-desktop
     lmstudio
+    rlwrap
   ]);
 }

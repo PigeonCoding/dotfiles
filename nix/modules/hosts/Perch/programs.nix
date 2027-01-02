@@ -71,6 +71,7 @@ in
     # lua
     nixd
     nixfmt
+    rlwrap
   ];
 
   # Disable the default NixOS `prompt suse` setup: it runs after
