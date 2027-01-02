@@ -26,6 +26,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    freesmlauncher = {
+      url = "path:./nix/flakes/freesmlauncher";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -35,12 +39,42 @@
       ...
     }:
     let
+      inputPackagesOverlay = final: prev: {
+        helium-browser = inputs.helium-browser.packages.${final.stdenv.hostPlatform.system}.default;
+        mister-download-manager =
+          inputs.mister-download-manager.packages.${final.stdenv.hostPlatform.system}.default;
+        ofme-launcher = inputs.ofme-launcher.packages.${final.stdenv.hostPlatform.system}.default;
+        onlinefix-launcher-installer =
+          inputs.onlinefix-launcher-installer.packages.${final.stdenv.hostPlatform.system}.default;
+        freesmlauncher = inputs.freesmlauncher.packages.${final.stdenv.hostPlatform.system}.default;
+      };
+
+      substituters = [
+        "https://cache.nixos.org"
+        "https://freesmlauncher-nix.cachix.org"
+      ];
+
+      trusted-public-keys = [
+        "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
+        "freesmlauncher-nix.cachix.org-1:nsRIbz74zh54nqjYmHSTrCrAYX731hKK3dmAY6plXiM="
+      ];
+
       mkSystem =
         host:
         nixpkgs.lib.nixosSystem {
           system = "x86_64-linux";
           specialArgs = { inherit inputs; };
           modules = [
+            { nixpkgs.overlays = [ inputPackagesOverlay ]; }
+            {
+              nix.settings = {
+                inherit substituters trusted-public-keys;
+                trusted-users = [
+                  "root"
+                  "@wheel"
+                ];
+              };
+            }
             ./nix/modules/hosts/${host}/main.nix
           ];
         };
@@ -51,13 +85,5 @@
         NixOS = mkSystem "VM";
         Perch = mkSystem "Perch";
       };
-
-      # packages = {
-      #   ofme = ofme-launcher.packages.x86_64-linux.default;
-      # };
-
-      # apps = {
-      #   entrypoint = ofme-launcher.apps.x86_64-linux.default;
-      # };
     };
 }

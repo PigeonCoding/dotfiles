@@ -24,6 +24,7 @@ let
       zstandard
     ]
   );
+
 in
 
 {
@@ -66,7 +67,7 @@ in
     aria2
     arp-scan
     bc
-    btop
+    btop-cuda
     calc
     cloc
     cmatrix
@@ -253,22 +254,22 @@ in
     morphe-desktop
     vkbasalt
     man-pages
-    jdk8
-    jdk17
-    jdk21
-    (zulu21.override { enableJavaFX = true; })
+    # jdk8
+    # jdk17
+    # jdk21
+    # (zulu21.override { enableJavaFX = true; })
     rar
     proton-vpn
     inputs.mister-download-manager.packages.${pkgs.stdenv.hostPlatform.system}.default
     fuse
     appimage-run
-    inputs.ofme-launcher.packages.${pkgs.stdenv.hostPlatform.system}.default
-    inputs.onlinefix-launcher-installer.packages.${pkgs.stdenv.hostPlatform.system}.default
-    inputs.helium-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
-    # pkgsCross.mingw-msvcrt-x86_64
+    helium-browser
+    onlinefix-launcher-installer
+    ofme-launcher
     zoom-us
     unsloth-desktop
     lmstudio
     rlwrap
+    freesmlauncher
   ]);
 }

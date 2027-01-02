@@ -70,6 +70,23 @@
         "type": "github"
       }
     },
+    "freesmlauncher": {
+      "inputs": {
+        "libnbtplusplus": "libnbtplusplus",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "path": "./nix/flakes/freesmlauncher",
+        "type": "path"
+      },
+      "original": {
+        "path": "./nix/flakes/freesmlauncher",
+        "type": "path"
+      },
+      "parent": []
+    },
     "helium-browser": {
       "inputs": {
         "flake-compat": "flake-compat",
@@ -89,6 +106,23 @@
       "original": {
         "owner": "AlvaroParker",
         "repo": "helium-nix",
+        "type": "github"
+      }
+    },
+    "libnbtplusplus": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1772016279,
+        "narHash": "sha256-7itkptyjoRcXfGLwg1/jxajetZ3a4mDc66+w4X6yW8s=",
+        "owner": "FreesmTeam",
+        "repo": "libnbtplusplus",
+        "rev": "687e43031df0dc641984b4256bcca50d5b3f7de3",
+        "type": "github"
+      },
+      "original": {
+        "owner": "FreesmTeam",
+        "repo": "libnbtplusplus",
+        "rev": "687e43031df0dc641984b4256bcca50d5b3f7de3",
         "type": "github"
       }
     },
@@ -160,6 +194,7 @@
     },
     "root": {
       "inputs": {
+        "freesmlauncher": "freesmlauncher",
         "helium-browser": "helium-browser",
         "mister-download-manager": "mister-download-manager",
         "nixpkgs": "nixpkgs",
